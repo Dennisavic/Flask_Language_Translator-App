@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+    <meta charset="UTF-8">
+    <title>Language Translator</title>
+</head>
+<body>
+    <h1>Language Translator</h1>
+    <textarea id="text" rows="5" cols="40" placeholder="Enter text to translate"></textarea>
+    <select id="language">
+        <option value="es">Spanish</option>
+        <option value="fr">French</option>
+        <option value="de">German</option>
+        <option value="sw">Swahili</option>
+        <option value="ar">Arabic</option>
+        <option value="zh">Chinese</option>
+    </select>
+    <br>
+    <button onclick="translateText()">Translate</button>
+    <br>
+    <h3>Translation:</h3>
+    <p id="result"></p>
+    <script>
+        function translateText() {
+            const text = document.getElementById('text').value;
+            const language = document.getElementById('language').value;
+            fetch('/translate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ text: text, language: language })
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('result').innerText = data.translation;
+            });
+        }
+    </script>
+</body>
+</html>
